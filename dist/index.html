@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="7 天学 AI，100 天学 Python。每天读一节微课，运行示例，在浏览器里写代码、提交判题并记录学习进度。">
+  <title>知屿 AI · 从零开始学 AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="image" href="assets/island.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="week.css">
+  <link rel="stylesheet" href="python.css">
+  <link rel="stylesheet" href="daily.css?v=4">
+  <link rel="stylesheet" href="compiler.css?v=5">
+  <link rel="stylesheet" href="bank.css?v=5">
+  <link rel="stylesheet" href="sql.css?v=6">
+  <link rel="stylesheet" href="practical.css?v=7">
+  <link rel="stylesheet" href="answer-review.css?v=8">
+  <link rel="stylesheet" href="projects.css?v=9">
+  <link rel="stylesheet" href="interviews.css?v=10">
+  <link rel="stylesheet" href="interview-voice.css?v=11">
+  <link rel="stylesheet" href="tutor.css?v=12">
+  <link rel="stylesheet" href="local-review.css?v=13">
+  <script defer src="courses.js"></script>
+  <script defer src="python-content.js?v=4"></script>
+  <script defer src="daily-content.js?v=4"></script>
+  <script defer src="week.js?v=4"></script>
+  <script defer src="python.js?v=7"></script>
+  <script defer src="daily.js?v=5"></script>
+  <script defer src="analysis.js?v=7"></script>
+  <script defer src="compiler.js?v=9"></script>
+  <script defer src="bank.js?v=11"></script>
+  <script defer src="bank-basics.js?v=8"></script>
+  <script defer src="bank-webdb.js?v=8"></script>
+  <script defer src="bank-advanced.js?v=7"></script>
+  <script defer src="bank-extra.js?v=8"></script>
+  <script defer src="answer-evaluator.js?v=13"></script>
+  <script defer src="answer-model.js?v=8"></script>
+  <script defer src="answer-review.js?v=13"></script>
+  <script defer src="project-catalog.js?v=9"></script>
+  <script defer src="projects.js?v=14"></script>
+  <script defer src="interview-probes.js?v=10"></script>
+  <script defer src="interview-engine.js?v=13"></script>
+  <script defer src="voice-engine.js?v=11"></script>
+  <script defer src="interview-voice.js?v=13"></script>
+  <script defer src="interviews.js?v=13"></script>
+  <script defer src="practical-engine.js?v=7"></script>
+  <script defer src="practical.js?v=7"></script>
+  <script defer src="sql-engine.js?v=6"></script>
+  <script defer src="sql.js?v=6"></script>
+  <script defer src="vendor/tutor/source.js?v=12"></script>
+  <script defer src="vendor/tutor/model.js?v=12"></script>
+  <script defer src="tutor-engine.js?v=13"></script>
+  <script defer src="tutor.js?v=13"></script>
+  <script defer src="review-model.js?v=14"></script>
+  <script defer src="local-review.js?v=13"></script>
+  <script defer src="app.js?v=13"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="header">
+    <div class="wrap header-row">
+      <a href="#home" class="brand" aria-label="知屿 AI 首页"><img src="assets/mark.svg" alt="" width="43" height="42">知屿<span>AI</span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#home">首页</a>
+        <a href="#courses">课程中心</a>
+        <a href="#python">Python</a>
+        <a href="#compiler">编译器</a>
+        <a href="#path">学习路径</a>
+        <a href="#week">打卡计划</a>
+        <a href="#practice">练习场</a>
+      </nav>
+      <div class="top-tools">
+        <button class="search-trigger" data-action="search" aria-label="搜索课程和知识点" aria-haspopup="dialog">
+          <span data-icon="search"></span><span>搜索课程、知识点</span><kbd>/</kbd>
+        </button>
+        <a href="#assistant" class="tu-entry" data-tutor-open aria-label="本地 AI 助手"><span data-icon="spark"></span>AI 助手</a>
+        <a href="#mine" class="my-link" aria-label="我的学习"><span class="avatar"></span><span>我的学习</span></a>
+        <button class="menu-toggle icon-button" data-action="menu" aria-label="展开导航" aria-expanded="false" aria-controls="mobile-nav"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+    <nav class="wrap mobile-nav" id="mobile-nav" aria-label="手机导航" hidden>
+      <a href="#home">首页</a><a href="#courses">课程中心</a><a href="#python">Python</a><a href="#compiler">编译器</a><a href="#path">学习路径</a><a href="#week">打卡计划</a><a href="#practice">练习场</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <noscript>请启用浏览器中的 JavaScript 以阅读课程和参与练习。</noscript>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="#home"><img src="assets/mark.svg" width="32" height="31" alt="">知屿<span>AI</span></a>
+      <div class="foot-links"><a href="#courses">课程中心</a><a href="#path">学习路径</a><a href="#practice">练习场</a><a href="#mine">我的学习</a></div>
+      <button class="plain" data-action="about">关于知屿</button>
+    </div>
+  </footer>
+  <dialog id="tutor-sheet" aria-label="本地 AI 学习助手"></dialog>
+  <dialog id="search-dialog" aria-label="搜索课程和知识点">
+    <form id="search-form" role="search">
+      <span data-icon="search"></span>
+      <input id="query" aria-label="搜索课程或知识点" placeholder="搜索课程、知识点" type="search" autocomplete="off" maxlength="80" autofocus>
+      <button type="button" class="cancel" data-action="close" aria-label="关闭搜索">取消</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="about" aria-label="关于知屿">
+    <button class="icon-button about-close" data-action="close" aria-label="关闭"><span data-icon="close"></span></button>
+    <img src="assets/mark.svg" alt="" width="50" height="48">
+    <h2>关于知屿 AI</h2>
+    <p>知屿是一个中文 AI 自学站。你可以从学习路径出发，也可以挑感兴趣的课。每节课都有一个例子和一道练习，答对即可点亮这节课。</p>
+    <p>AI 入门 7 天与 Python 100 天分别从首次打卡的当天算起。可以提前学习，也可以补卡。Python 每日编程题通过三组输出测试后即可在开放日期打卡，原有 Python 打卡日期继续保留。专项题、每日题与随堂答题进度分别记录。</p>
+    <p>百日题库提供课内外拓展练习，可自动判题或对照验收点自查。编译器内置 NumPy、pandas 和 Matplotlib，支持在浏览器中分析 CSV 数据和绘图。</p>
+    <p>SQL 编译器提供 5 套示例库和 133 道判题练习。每次运行使用独立的数据副本。MySQL 与 Hive 专用语法仅支持课程涉及的部分功能。</p>
+    <p>面试使用本机中文语音包朗读和本机普通话转写。离线版仅使用本机识别，网页版可手动切换到可能联网的浏览器识别。<a href="vendor/voice/LICENSE.txt" target="_blank" rel="noopener">语音组件许可</a></p>
+    <p>本地 AI 助手运行千问 Qwen3 0.6B。权重可以下载或从本机导入，带模型的离线版无需下载。助手、批改与面试共用同一份模型。提问和回答只在本机处理。<a href="vendor/tutor/LICENSE.txt" target="_blank" rel="noopener">模型与组件许可</a></p>
+    <p>练习在浏览器里完成，无需账号或模型密钥。进度、打卡、收藏和练习草稿只保存在当前浏览器中，清除网站数据也会清除这些记录。</p>
+  </dialog>
+  <div role="status" id="toast" aria-live="polite"></div>
+</body>
+</html>

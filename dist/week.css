@@ -1,0 +1,181 @@
+/* Week overview on the home and learning pages */
+.week-banner,.banner-name,.week-cta,.week-steps,.day-step,.day-dot,.day-course,.lesson-open,.day-kicker,.day-work .task h3,.signed-day,.week-help{display:flex;align-items:center}
+.home-content{padding-top:26px}
+.week-banner{position:relative;justify-content:space-between;gap:28px;background:linear-gradient(104deg,#ebf4ff 0%,#fff 39%,#fff 78%,#f2f7ff 100%);padding:18px 25px 18px 22px;margin-bottom:32px;border:1px solid #dee9fa;border-radius:18px;box-shadow:0 4px 14px #18367605}
+.banner-name{gap:16px;white-space:nowrap;flex:none}
+.banner-name h2{font-size:1.17rem;letter-spacing:.01em}
+.banner-name p{color:var(--sub);font-size:.9rem;margin-top:4px}
+.week-cta{gap:22px;font-size:.93rem;color:var(--sub);white-space:nowrap}
+.week-cta b{font-size:1.15rem;color:var(--blue)}
+.week-cta .btn{border-radius:24px;min-height:42px;padding:0 22px;font-size:.95rem}
+.week-steps{width:100%;justify-content:space-between;position:relative;isolation:isolate}
+.week-steps:before{content:"";position:absolute;top:22px;left:7%;right:7%;border-top:2px dashed #d3def2;z-index:-1}
+.mini-steps{max-width:470px;min-width:240px}
+.mini-steps:before{top:50%;left:4%;right:4%}
+.day-step{position:relative;flex-direction:column;gap:9px;flex:1;min-width:0;border-radius:12px;justify-content:center;color:var(--sub)}
+.day-dot{justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;color:#536783;background:#eff4fa;box-shadow:0 0 0 5px #fff;font:700 1.17rem/1 "Segoe UI",Arial,sans-serif;transition:box-shadow .18s,background .18s}
+.day-step.stamped .day-dot{color:white;background:#0c9c78}
+.day-step.selected .day-dot{background:var(--blue);color:white;box-shadow:0 0 0 6px #e1efff}
+.day-step.stamped.selected .day-dot{background:#088764;box-shadow:0 0 0 6px #def9ef}
+.mini-steps .day-dot{width:33px;height:33px;font-size:.96rem;box-shadow:0 0 0 4px white}
+.mini-steps .day-step.selected .day-dot{box-shadow:0 0 0 4px #deecff}
+.mini-steps .day-step{flex:0 0 auto}
+.mini-steps .day-step.stamped .day-dot{box-shadow:0 0 0 4px white}
+/* Plan, lessons and check-in */
+.week-view{padding-top:38px}
+.week-view .page-head{margin-bottom:26px}
+.week-counter{width:176px;color:var(--sub);text-align:right;font-size:1rem}
+.week-counter strong{color:var(--blue);font-size:1.58rem}
+.week-counter .progress{margin-top:5px;height:7px;background:#dce7f4}
+.week-board{margin-bottom:23px;padding:26px 22px 19px}
+.day-name{color:var(--ink);font-size:1rem;font-weight:600}
+.day-short{display:none}
+.day-status{font-size:.84rem;color:var(--muted);margin-top:-5px}
+.is-today .day-status,.selected .day-name{color:var(--blue);font-weight:700}
+.stamped .day-status,.stamped.selected .day-name{color:#057956}
+.week-layout{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:start;gap:24px}
+.day-work,.day-check{padding:clamp(24px,2.45vw,36px)}
+.day-kicker{gap:12px;font-size:.9rem;color:var(--muted)}
+.day-kicker span{background:#ebf3ff;border-radius:7px;color:#175dd5;padding:4px 11px;font-weight:600}
+.day-work h2{font-size:clamp(1.18rem,1.54vw,1.45rem);margin:14px 0 20px;line-height:1.54;text-wrap:pretty}
+.day-course{padding:12px;gap:15px;border-radius:14px;background:#f3f7ff;transition:background .18s}
+.day-course .art{width:23%;border-radius:8px}
+.day-course small{font-size:.86rem;color:var(--muted);line-height:1.5}
+.day-course h3{font-size:1.035rem;margin-top:3px;line-height:1.45}
+.lesson-open{gap:6px;margin-left:auto;font-size:.89rem;font-weight:600;color:var(--blue);white-space:nowrap;padding:0 5px}
+.day-idea,.week-view .task p{color:#354863;line-height:1.86;font-size:1rem;margin-top:16px}
+.day-work .task{border-top:1px solid var(--line);margin-top:23px;padding-top:23px}
+.day-work .task h3{font-size:1.12rem;gap:8px}
+.day-work .task h3 svg{color:var(--blue)}
+.day-work .task p{margin:10px 0 16px;white-space:pre-line}
+.day-work details{margin-top:16px}
+.day-work summary{font-size:.92rem;color:var(--blue);font-weight:500;cursor:pointer;list-style-position:inside}
+.day-work details p{padding:14px 18px;border-radius:12px;background:#f4f8ff;font-size:.95rem;margin-bottom:0}
+.day-check{position:sticky;top:calc(var(--header) + 18px)}
+.day-action{margin-top:25px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
+.day-action .btn{width:100%}
+.day-action .btn:disabled{box-shadow:none;transform:none;background:#e7effc;color:#536f9b}
+.day-action p{font-size:.89rem;color:var(--sub);line-height:1.66}
+.day-action p:last-child{margin-top:9px}
+.day-action p:first-child{margin-bottom:14px}
+.signed-day{gap:6px;justify-content:center;color:#067557;background:#e8faf1;border-radius:12px;padding:13px;margin-bottom:13px;font-weight:650}
+.reviewed .answer{cursor:default}
+.redo{color:var(--blue);font-size:.9rem;margin-top:14px}
+.week-help{margin-top:24px;gap:8px;color:var(--sub);font-size:.9rem;line-height:1.7;align-items:baseline}
+.week-help svg{position:relative;top:3px}
+@media(hover:hover){
+  .day-step:hover .day-dot{box-shadow:0 0 0 5px #d9eaff}
+  .day-course:hover{background:#e9f1ff}
+  .banner-name:hover h2{color:var(--blue)}
+  .day-work summary:hover{text-decoration:underline;text-underline-offset:3px}
+}
+@media(max-width:1200px){
+  .week-banner{gap:24px}
+  .mini-steps{max-width:385px}
+  .main-nav{gap:2.5vw;margin-left:3.5vw}
+  .week-cta{gap:14px}
+  .day-course{gap:12px}
+  .lesson-open{padding:0}
+  .lesson-open svg{display:none}
+}
+@media(max-width:1050px){
+  .week-banner{gap:20px;padding:16px 20px}
+  .banner-name{gap:11px}
+  .week-cta span{font-size:.875rem}
+  .week-cta .btn{padding:0 17px}
+  .mini-steps .day-dot{width:30px;height:30px}
+  .week-layout{gap:18px}
+  .day-course{flex-wrap:wrap;position:relative}
+  .day-course .art{width:85px}
+  .day-course>div{flex:1}
+  .lesson-open{display:none}
+  .day-course h3{color:#175dd5}
+}
+@media(max-width:900px){
+  .main-nav{gap:2.1vw;margin-left:3vw}
+  .week-cta{flex-direction:column-reverse;gap:4px}
+  .week-cta span,.week-cta b{font-size:.83rem}
+  .week-banner{gap:22px}
+  .mini-steps{max-width:320px}
+  .day-check{position:static}
+  .day-check .answer{font-size:.935rem;gap:10px;padding:12px}
+}
+@media(max-width:800px){
+  .week-layout{grid-template-columns:minmax(0,1fr)}
+  .lesson-open{display:flex;padding-right:7px}
+  .day-course h3{color:var(--ink)}
+  .week-board{padding:22px 12px 16px}
+  .week-board .day-step .day-dot{width:36px;height:36px;font-size:1rem}
+  .week-steps:not(.mini-steps):before{top:18px}
+  .day-name{font-size:.91rem}
+  .day-status{font-size:.81rem}
+}
+@media(max-width:760px){
+  .main-nav{display:none}
+  .menu-toggle{margin-right:0}
+  .mobile-nav:not([hidden]){grid-template-columns:repeat(3,1fr)}
+  .week-banner{display:grid;grid-template-columns:1fr auto;gap:14px 10px;padding:16px 18px 18px;margin-bottom:24px}
+  .home-content{padding-top:20px}
+  .banner-name .stamp-icon{width:45px;height:45px}
+  .week-cta{display:contents}
+  .week-cta span{display:none}
+  .week-cta .btn{grid-area:1/2/2/3;font-size:.91rem;min-height:39px}
+  .week-steps.mini-steps{grid-column:1/-1;max-width:none}
+  .mini-steps .day-dot{width:30px;height:30px}
+  .banner-name h2{font-size:1.08rem}
+  .banner-name p{font-size:.84rem}
+  .week-view .page-head{margin-bottom:18px;gap:10px}
+  .week-counter{width:100%;display:flex;align-items:center;gap:12px;font-size:.88rem}
+  .week-counter strong{font-size:1.14rem}
+  .week-counter .progress{flex:1;margin:0}
+  .week-view{padding-top:24px}
+  .week-view .page-head h1{font-size:1.57rem}
+  .week-board{margin-bottom:16px;padding-inline:10px}
+  .day-step{gap:8px}
+  .day-name{font-size:.875rem}
+}
+@media(max-width:600px){
+  .week-banner{border-radius:16px;padding:15px 16px 17px;gap:15px 5px}
+  .banner-name{gap:8px}
+  .banner-name h2{font-size:1.02rem}
+  .banner-name p{font-size:.805rem;margin-top:2px}
+  .week-cta .btn{padding:0 15px;font-size:.885rem}
+  .mini-steps .day-dot{width:28px;height:28px;font-size:.875rem}
+  .week-board{padding:17px 6px 13px;border-radius:15px}
+  .week-board .week-steps .day-step .day-dot{width:29px;height:29px;font-size:.875rem}
+  .week-board .week-steps:not(.mini-steps):before{top:14px}
+  .week-board .day-step .day-dot{box-shadow:0 0 0 3px white}
+  .week-board .day-step.selected .day-dot{box-shadow:0 0 0 4px #deecff}
+  .week-board .day-step.stamped.selected .day-dot{box-shadow:0 0 0 4px #dcf8ef}
+  .day-name,.day-status{display:none}
+  .day-short{display:block;font-size:.83rem;font-weight:500}
+  .day-step.selected .day-short{color:var(--blue);font-weight:700}
+  .day-step.stamped .day-short{color:#067557}
+  .week-layout{gap:15px}
+  .day-work,.day-check{padding:20px 17px}
+  .day-work h2{font-size:1.14rem;line-height:1.5;margin:12px 0 14px;text-wrap:balance}
+  .day-course .art{width:70px}
+  .day-course small{font-size:.8rem}
+  .day-course h3{font-size:.96rem;color:#175dd5}
+  .lesson-open{display:none}
+  .day-course{padding:10px;gap:10px}
+  .day-idea,.week-view .task p{line-height:1.8}
+  .day-work .task{margin-top:18px;padding-top:18px}
+  .day-action{margin-top:20px;padding-top:19px}
+  .week-help{font-size:.855rem;margin-top:18px}
+}
+@media(max-width:400px){
+  .banner-name .stamp-icon{width:39px;height:39px}
+  .week-banner{padding:13px 13px 16px}
+  .banner-name h2{font-size:.96rem}
+  .week-cta .btn{font-size:.84rem;padding:0 13px;min-height:38px}
+  .banner-name p{white-space:normal}
+  .week-view .page-head h1{font-size:1.38rem}
+}
+@media(max-width:350px){
+  .banner-name .stamp-icon{width:31px;height:31px}
+  .mini-steps .day-dot{width:25px;height:25px}
+  .week-board .week-steps .day-step .day-dot{width:26px;height:26px}
+  .day-step{padding:3px 0}
+  .week-board .week-steps:not(.mini-steps):before{top:16px}
+}

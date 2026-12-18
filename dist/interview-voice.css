@@ -1,0 +1,115 @@
+/* A quiet listening surface with clear, separate output and input controls. */
+.iv-intro p{max-width:32em}
+.iv-person>span{background:linear-gradient(135deg,#208bff 0%,#205af0 78%)}
+.iv-dialog.panel{padding-top:26px;padding-bottom:26px}
+.iv-dialog .iv-person{margin-bottom:14px}
+.iv-dialog .iv-last{padding:9px 14px;margin-bottom:12px}
+.iv-dialog .iv-lead{line-height:1.65;font-size:.96rem}
+.iv-dialog .iv-current{line-height:1.68}
+.vc-playbar,.vc-play,.vc-line,.vc-live,.vc-record,.vc-wave,.vc-auto,.vc-prefs,.vc-meter,.vc-foot,.vc-check{
+  display:flex;align-items:center
+}
+.vc-playbar{margin-top:14px;gap:14px;flex-wrap:wrap}
+.vc-play,.vc-record{justify-content:center;gap:7px;font-weight:650;line-height:1.25;white-space:nowrap;min-height:42px}
+.vc-play{background:#eaf2ff;color:#1057ce;padding:0 14px;border-radius:11px;font-size:.95rem}
+.vc-playbar.vc-speaking .vc-play{color:#fff;background:linear-gradient(108deg,#297bfe,#115bea)}
+.vc-wave{height:34px;gap:3px;flex:1;min-width:62px;max-width:155px;overflow:hidden}
+.vc-wave i{height:calc(var(--h) * 2.8px);background:#b0ceff;flex:none;width:3px;border-radius:4px;transform:scaleY(.8)}
+.vc-speaking .vc-wave i{background:#367bf3;animation:vc-talk .78s ease-in-out var(--t) infinite alternate}
+@keyframes vc-talk{from{transform:scaleY(.27)}to{transform:scaleY(1.08)}}
+.vc-prefs{gap:16px;margin-left:auto}
+.vc-select{position:relative;display:block;color:#344e71;flex:none}
+.vc-select select{
+  display:block;appearance:none;padding:0 29px 0 11px;min-height:38px;
+  width:100%;color:inherit;font:inherit;font-size:.91rem;line-height:1.3;
+  border:1px solid #d7e2f2;border-radius:10px;cursor:pointer;background:#fff
+}
+.vc-select:after{position:absolute;right:12px;top:calc(50% - 6px);content:"";width:7px;height:7px;border:solid #526b8e;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.vc-select select:focus-visible{outline:3px solid #2272ff;outline-offset:2px}
+.vc-select:has(:disabled):after{opacity:.5}
+.vc-auto{gap:7px;white-space:nowrap;cursor:pointer;font-size:.92rem;color:#355077;min-height:38px}
+.vc-auto input{accent-color:var(--blue);width:16px;height:16px;margin:0;cursor:pointer}
+.iv-dialog :where(.vc-record,.vc-play,.vc-auto input,.vc-select select,.iv-actions button):disabled{opacity:.52;cursor:default;box-shadow:none}
+.iv-dialog .iv-hint{margin:5px 0 9px}
+.iv-dialog .iv-form{border-top:none;padding:0}
+.vc-capture{background:linear-gradient(110deg,#f2f7ff,#f7faff);border:1px solid #dfebff;padding:14px 16px 12px;border-radius:15px;margin:1px 0 16px}
+.vc-line{gap:14px;flex-wrap:wrap}
+.vc-record{min-height:45px;background:#145fe8;color:white;box-shadow:0 4px 10px #2866ec22;padding:0 20px;font-size:1rem;border-radius:12px}
+.vc-live{gap:9px;color:#3c587e;font-size:.94rem}
+.vc-live time{font-variant-numeric:tabular-nums;font-weight:650}
+.vc-engine{margin-left:auto}
+.vc-engine select{font-size:.9rem}
+.vc-capture:is([data-phase="waiting"],[data-phase="loading"]) .vc-record{color:#155dcc;background:white;box-shadow:0 0 0 1px #c5ddff}
+.vc-capture[data-phase="listening"]{background:#f1f8ff;border-color:#8bbbff}
+.vc-capture[data-phase="listening"] .vc-record{background:#c43949;box-shadow:0 4px 12px #e533471e}
+.vc-capture[data-phase="listening"] .vc-live{color:#154fbc}
+.vc-meter{gap:3px;height:25px;display:none}
+.vc-capture[data-phase="listening"]:has(option[value="local"]:checked) .vc-meter{display:flex}
+.vc-meter i{height:12px;width:3px;border-radius:3px;background:#c3d7f3}
+.vc-meter i:nth-child(2n){height:18px}
+.vc-meter i:nth-child(3n){height:23px}
+.vc-meter i.vc-on{background:#1b74fa}
+.vc-foot{gap:7px 14px;justify-content:space-between;flex-wrap:wrap;margin-top:9px;line-height:1.6}
+.vc-foot p,.vc-foot button,.vc-check{color:var(--sub);font-size:.9rem}
+.vc-foot button{color:#1858bf;font-weight:600;min-height:30px}
+.vc-readnote:not(:empty),.vc-warning:not(:empty){color:#914709;font-size:.94rem;margin-top:8px}
+.vc-load progress{width:100%;height:8px;accent-color:var(--blue);display:block;margin-top:12px}
+.vc-check:not(:empty){margin-top:7px;gap:5px 9px;flex-wrap:wrap}
+.vc-check button{background:#fff;color:#184fbc;border:1px solid #c8dcff;border-radius:8px;padding:5px 10px}
+.iv-dialog .iv-label{margin-bottom:8px}
+.iv-dialog .iv-label span{font-size:.9rem}
+.iv-dialog .iv-form textarea{min-height:126px;padding:11px 15px}
+.iv-dialog .iv-form textarea[readonly]{background:#f6faff;border-color:#9ec4ff}
+.iv-dialog .iv-meta{margin-bottom:10px}
+@media(hover:hover){
+  .vc-record:enabled:hover{filter:brightness(.95)}
+  .vc-play:enabled:hover,.vc-check button:hover{background:#ddecff}
+  .vc-speaking .vc-play:enabled:hover{background:#195fe8}
+  .vc-foot button:hover{text-decoration:underline}
+}
+@media(max-width:1110px){
+  .vc-live{font-size:.9rem}
+  .vc-line{gap:10px}
+  .vc-engine select{font-size:.88rem}
+  .vc-record{padding:0 14px}
+  .vc-wave{max-width:100px}
+}
+@media(min-width:901px) and (max-width:985px),(max-width:625px){
+  .vc-wave{display:none}
+  .vc-capture{padding:12px}
+  .vc-live{width:100%;order:3;gap:11px}
+  .vc-prefs{gap:10px}
+  .iv-dialog.panel{padding:19px}
+  .vc-playbar{gap:9px}
+  .vc-play{padding:0 10px}
+  .iv-dialog .iv-form textarea{min-height:120px}
+}
+@media(max-width:500px){
+  .iv-hero .iv-actions .btn{font-size:.95rem;padding-inline:13px;gap:6px}
+  .iv-dialog.panel{padding:16px}
+  .vc-playbar{margin-top:12px}
+  .vc-play{min-height:39px;font-size:.92rem}
+  .vc-auto{font-size:.88rem;gap:5px}
+  .vc-auto input{width:15px;height:15px}
+  .vc-speed select{padding:0 22px 0 8px;font-size:.88rem}
+  .vc-speed:after{right:9px}
+  .vc-capture{margin-bottom:13px}
+  .vc-foot{margin-top:5px}
+  .vc-live,.vc-foot p,.vc-foot button{font-size:.88rem}
+  .iv-dialog .iv-hint{margin:2px 0 6px}
+  .vc-record{padding:0 12px;gap:5px;font-size:.95rem}
+  .vc-line{gap:9px}
+  .iv-dialog .iv-person{margin-bottom:11px}
+  .iv-dialog .iv-current{line-height:1.6}
+}
+@media(max-width:360px){
+  .vc-playbar{gap:5px}
+  .vc-prefs{gap:5px}
+  .vc-play{padding:0 7px;gap:4px}
+  .vc-capture{padding:10px}
+  .vc-record{padding-inline:8px}
+  .vc-line{gap:7px}
+  .vc-engine select{padding-inline:8px 23px}
+}
+@media(prefers-reduced-motion:reduce){.vc-speaking .vc-wave i{animation:none}}
+

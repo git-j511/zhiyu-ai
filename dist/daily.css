@@ -1,0 +1,163 @@
+/* Python 100-day course */
+.daily-plan{padding-top:32px}
+.daily-count>div:first-child,.daily-toolbar,.daily-toolbar>div,.track-move,.daily-strip b,.daily-lead,.daily-example>div,.daily-example button,.daily-refs,.daily-refs a,.daily-task-title,.daily-task-title span,.daily-links,.daily-banner,#day-directory header>div,.day-tree a,.day-tree h3{display:flex;align-items:center}
+.daily-plan .page-head{margin-bottom:22px}
+.daily-plan .page-head h1 span,.daily-plan .page-head a,.daily-refs a,.daily-links a,.daily-action a,.daily-example button,.daily-toolbar .today-link{color:var(--blue)}
+.daily-plan .page-head p{margin-top:5px}
+.daily-plan .page-head a{margin-left:10px;font-size:.9rem}
+.daily-count{width:292px;color:var(--sub);font-size:.94rem}
+.daily-count b{font-size:1.55rem;color:var(--blue);margin:0 5px}
+.daily-count span{margin-left:auto}
+.daily-count .progress,.daily-mini .progress{margin-top:6px;height:7px;background:#dbe6f6}
+.daily-count .progress span{margin:0}
+.daily-nav{padding:17px 22px 20px}
+.daily-toolbar,.daily-lead,.daily-example>div,.daily-task-title,.daily-links,.day-tree h3,#day-directory header>div{justify-content:space-between;gap:10px}
+.daily-toolbar>div{gap:18px}
+.daily-toolbar button,.track-move>*{border:1px solid #d9e4f3;display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:9px;color:#235bb8;background:#fff}
+.daily-toolbar button{padding:5px 12px;gap:7px;font-size:.91rem}
+.daily-toolbar strong{font-size:1rem}
+.track-move{gap:8px}
+.track-move>*{width:33px;height:33px;font:1.6rem/1 Arial,sans-serif;padding-bottom:3px}
+.track-move span{color:#b1c0d3;background:#f5f8fb}
+.today-link{font-size:.92rem;font-weight:550}
+.daily-strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-top:15px}
+.daily-strip a{background:#f3f7fd;border-radius:12px;color:#445a78;text-align:center;padding:8px 2px;font-size:.85rem;position:relative;line-height:1.48}
+.daily-strip b{gap:3px;color:#182e4c;justify-content:center;font-size:1.1rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.daily-strip .marked,.daily-strip .marked b{color:#067b61;background-color:#e4f8f1}
+.daily-strip a[aria-current]{color:white;background:linear-gradient(140deg,#2b83ff,#1158ef);box-shadow:0 5px 12px #1864f735}
+.daily-strip a[aria-current] b{color:white;background:none}
+.daily-strip i{width:7px;height:7px;position:absolute;right:9px;top:9px;background:#ffb525;border-radius:50%}
+.daily-strip .done-dot{background:#23bb95}
+.daily-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:22px;align-items:start;margin-top:22px}
+.daily-read,.daily-code{min-width:0;padding:26px 28px}
+.daily-lead .art{width:30%;border-radius:11px}
+.daily-lead>div{min-width:0}
+.daily-badge{flex-wrap:wrap;gap:6px 10px;font-size:.85rem}
+.daily-badge span,.daily-task-title>span{padding:4px 10px;border-radius:7px}
+.daily-work h2{font-size:clamp(1.22rem,1.7vw,1.55rem);margin-top:12px}
+.daily-idea,.daily-code .problem p{color:#334b68;line-height:1.9;margin:14px 0 18px;overflow-wrap:anywhere}
+.daily-code .problem p{margin:8px 0 14px}
+.daily-example{border:1px solid #dce7fa;background:#f3f7fd;border-radius:13px;padding:13px 17px 16px}
+.daily-example>div{font-size:.94rem}
+.daily-example button{gap:5px;font-size:.89rem;font-weight:600}
+.daily-example pre{margin-top:12px;color:#123f7c}
+.daily-example .demo-out{border-top:1px solid #dbe5f2;padding-top:12px;font-size:.93rem;color:#116556}
+.daily-refs{gap:8px 15px;flex-wrap:wrap;margin-top:17px}
+.daily-refs a{gap:6px;font-size:.92rem;font-weight:550}
+.sim-note{font-size:.86rem;margin-top:9px;color:var(--muted)}
+.daily-task-title>span{gap:5px;font-size:.85rem;background:#e5f9f1;color:#087158;font-weight:600}
+.daily-passed{color:#097758;font-weight:600;font-size:.9rem;gap:5px}
+.daily-action{margin-top:18px;padding-top:16px}
+.daily-action .signed-day{margin-bottom:6px}
+.daily-action a,.daily-action p{font-size:.92rem}
+.daily-action a{display:inline-block;font-weight:550}
+.daily-links{margin-top:21px;font-weight:600;font-size:.94rem}
+.daily-links a:last-child{text-align:right}
+.daily-links span{font-weight:400;color:var(--sub)}
+.daily-plan .py-note{margin:6px 0 0 24px;font-size:.88rem}
+.daily-banner{padding:18px 23px;gap:19px;justify-content:flex-start;background:linear-gradient(106deg,#e7f3ff,#f2f7ff);border:1px solid #dbe8fa;margin-bottom:28px;border-radius:18px}
+.daily-banner .art{width:118px;border-radius:11px}
+.daily-banner h2{font-size:1.18rem}
+.daily-banner p,.daily-mini{color:var(--sub);font-size:.92rem;margin-top:5px}
+.daily-mini{margin:0 12px 0 auto;min-width:200px}
+.daily-banner .btn{min-height:42px;font-size:.93rem}
+#day-directory{width:min(650px,93%);max-height:86dvh;overflow:hidden}
+#day-directory[open]{display:flex;flex-direction:column}
+#day-directory header{padding:20px 23px;border-bottom:1px solid var(--line)}
+#day-directory h2{font-size:1.32rem}
+#day-directory header>div+div{margin-top:14px}
+#day-directory input,#day-directory select{border:1px solid #d1deef;border-radius:10px;background:#fff;font:inherit;font-size:.94rem;color:var(--ink);padding:9px 10px}
+#day-directory input{flex:1;min-width:0}
+.day-tree{overflow-y:auto;overscroll-behavior:contain;padding:0 15px 18px}
+.day-tree h3{font-size:1rem;position:sticky;top:0;z-index:1;padding:12px 11px;background:#f0f5fc}
+.day-tree a{padding:10px;gap:15px;line-height:1.55;border-bottom:1px solid #eff2f7}
+.day-tree b{font:600 1.02rem/1.5 Consolas,monospace;color:var(--blue);min-width:29px}
+.day-tree small,.day-tree span{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
+.day-tree span{margin-left:auto;flex:none}
+.day-tree svg{color:#06875b}
+.day-tree [aria-current]{background:#e9f2ff;border-radius:9px}
+.day-tree p{padding:35px 5px;color:var(--sub);text-align:center}
+@media(hover:hover){
+ .daily-strip a:not([aria-current]):hover,.daily-toolbar button:hover,.track-move a:hover,.day-tree a:hover{background:#e3eeff;color:var(--blue)}
+ .daily-example button:hover,.daily-links a:hover,.today-link:hover,.daily-refs a:hover,.daily-plan .page-head a:hover,.daily-action a:hover{text-decoration:underline}
+}
+@media(max-width:1120px){
+ .daily-read,.daily-code{padding:21px}
+ .daily-work{gap:16px}
+ .daily-strip{gap:6px}
+ .daily-banner{gap:14px}
+ .daily-banner .art{width:92px}
+ .daily-lead .art{width:28%}
+}
+@media(max-width:900px){
+ .daily-code .lab-hints{margin:0 0 16px}
+ .daily-work textarea.py-code{white-space:pre-wrap;overflow-wrap:anywhere}
+ .daily-work{grid-template-columns:minmax(0,1fr)}
+ .daily-count{width:246px}
+ .daily-plan .page-head h1{font-size:1.9rem}
+ .daily-plan .page-head p{font-size:.95rem}
+ .daily-plan .page-head a{margin-left:3px}
+ .daily-lead .art{width:125px}
+ .daily-strip i{right:5px;top:6px;width:6px;height:6px}
+ .daily-nav{padding:15px}
+ .daily-strip a{font-size:.79rem}
+ .daily-banner .art{display:none}
+ .daily-links span{display:none}
+}
+@media(max-width:760px){
+ .daily-plan{padding-top:22px}
+ .daily-plan .page-head{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:16px}
+ .daily-count{width:auto;font-size:.86rem}
+ .daily-count b{font-size:1.1rem}
+ .daily-count .progress{height:5px;margin-top:4px}
+ .daily-plan .page-head h1{font-size:1.75rem;gap:7px}
+ .daily-plan .page-head p,.daily-plan .page-head a{font-size:.87rem}
+ .daily-strip{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}
+ .daily-strip a{font-size:.79rem;padding:5px 0;border-radius:9px}
+ .daily-strip b{font-size:.985rem}
+ .daily-toolbar>div{gap:10px}
+ .daily-toolbar strong,.today-link{font-size:.87rem}
+ .daily-banner{position:relative;display:grid;grid-template-columns:1fr auto;padding:16px 18px;gap:10px 12px}
+ .daily-mini{width:100%;grid-row:2;grid-column:1/-1;font-size:.86rem;margin:0}
+ .daily-banner h2{font-size:1.08rem}
+ .daily-banner p{font-size:.85rem;margin-top:3px}
+ .daily-banner .btn{padding:0 14px;font-size:.86rem}
+}
+@media(max-width:590px){
+ .daily-toolbar{position:relative;padding-top:31px}
+ .daily-toolbar strong{position:absolute;top:0;left:1px}
+ .daily-toolbar button{padding:4px 9px;font-size:.84rem}
+ .track-move>*{width:30px;height:30px}
+ .daily-plan .page-head p{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:2px}
+ .daily-nav{padding:13px;border-radius:15px}
+ .daily-work{margin-top:16px}
+ .daily-read,.daily-code{padding:18px 16px;border-radius:15px}
+ .daily-idea,.daily-code .problem p{font-size:.96rem;line-height:1.8}
+ .daily-lead .art{width:28%}
+ .daily-work h2{font-size:1.18rem}
+ .daily-example{padding:12px}
+ .daily-work pre{font-size:.9rem}
+ .daily-badge,.daily-task-title>span{font-size:.8rem}
+ .daily-plan .py-note{margin-left:0;margin-top:12px}
+ .daily-banner{padding:15px}
+ .day-tree{padding:0 6px 12px}
+ #day-directory header{padding:14px 12px}
+ #day-directory header>div{gap:6px}
+ #day-directory input,#day-directory select{font-size:.86rem;padding:9px 7px}
+ .day-tree a{gap:6px;font-size:.88rem;padding:9px 5px}
+ .day-tree h3{font-size:.9rem}
+ .day-tree small,.day-tree span{font-size:.75rem}
+ .day-tree b{font-size:.9rem;min-width:23px}
+ .day-tree a>span{max-width:76px;text-align:right}
+}
+@media(max-width:380px){
+ .daily-strip a{font-size:.715rem}
+ .daily-plan .page-head p,.daily-plan .page-head a{font-size:.81rem}
+ .daily-toolbar>div{gap:7px}
+ .daily-strip{gap:5px}
+ .daily-strip i{right:3px;top:4px}
+ .daily-nav{padding:11px}
+ .daily-lead .art{display:none}
+ .daily-banner .btn{padding:0 10px}
+ .daily-banner h2{font-size:.97rem}
+}

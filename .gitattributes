@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.webp binary
+dist/vendor/**/*.js -text linguist-vendored
+dist/vendor/*.js -text linguist-vendored
+dist/answer-model.js linguist-generated
+dist/sql-engine.js linguist-generated
+dist/project-catalog.js linguist-generated
+dist/practical-engine.js linguist-generated
+
