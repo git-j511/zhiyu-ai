@@ -1,36 +1,5 @@
 'use strict';
-const $ = (s, root=document) => root.querySelector(s);
-const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-const esc = value => String(value).replace(/[&<>"']/g, ch => ({
-  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-})[ch]);
-const glyphs = {
-  database:'<ellipse cx="12" cy="5" rx="8.5" ry="3.2"/><path d="M3.5 5v14c0 4.2 17 4.2 17 0V5M3.5 12c0 4.2 17 4.2 17 0"/>',
-  search: '<circle cx="10.8" cy="10.8" r="7.6"/><path d="m16.4 16.4 4.6 4.6"/>',
-  play: '<path d="M6 4.7Q6 2.8 7.8 3.8l12 7.2q1.65 1 0 2l-12 7.2Q6 21.2 6 19.3z" fill="currentColor" stroke-width="1.2"/>',
-  map: '<path d="m2.5 5 6-2.4 7 2.4 6-2.4v16.2l-6 2.6-7-2.6-6 2.6zM8.5 2.8v16m7-13.6v16"/>',
-  clock: '<circle cx="12" cy="12" r="9.3"/><path d="M12 6.5v5.7l3.6 2"/>',
-  grid: '<rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',
-  refresh: '<path d="M20.5 10A8.5 8.5 0 0 0 6 6L3.5 9M3.5 4v5h5m-5 5A8.5 8.5 0 0 0 18 18l2.5-3m0 5v-5h-5"/>',
-  book: '<path d="M12 5.5Q8.4 3.3 2 4.3v15q6.3-1.2 10 1 3.7-2.2 10-1v-15Q15.6 3.3 12 5.5zm0 0v14.8"/>',
-  mark: '<path d="M5.4 4.7A2.2 2.2 0 0 1 7.6 2.5h8.8a2.2 2.2 0 0 1 2.2 2.2v16.6L12 17l-6.6 4.3z"/>',
-  check: '<path d="m4.5 12 4.8 5L20 6.8" stroke-width="2.5"/>',
-  menu: '<path d="M3 5h18M3 12h18M3 19h18"/>',
-  close: '<path d="M5.5 5.5l13 13m0-13-13 13"/>',
-  copy: '<rect width="12.5" height="13" rx="2.5" x="8.5" y="8.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5A2.5 2.5 0 0 0 2.5 5v8.5A1.5 1.5 0 0 0 4 15h1"/>',
-  bulb: '<path d="M8.6 16.8c0-3-3.9-3.3-3.9-8a7.3 7.3 0 1 1 14.6 0c0 4.6-3.9 5-3.9 8zm.5 3h5.8M11 22h2M12 16v-5l-2-2m2 2 2-2"/>',
-  pencil: '<path d="m15.5 4.5 4 4M4 16 17 3a2 2 0 0 1 2.8 0L21 4.2A2 2 0 0 1 21 7L8 20l-5 1z"/>',
-  spark: '<path d="M10 4c1.3 6.9 2.9 8 9 9-6 1-7.7 2.2-9 9-1.1-6.5-3.3-8-9-9 5.9-1 7.9-2.3 9-9Zm9-3v6m-3-3h6"/>',
-  layers:'<path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/>',
-  quiz:'<path d="M8 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><rect x="8" y="2" width="8" height="5" rx="2"/><path d="m8 14 2.5 2.5L16 11"/>',
-  flag: '<path d="M5 21V4c5-5 9 5 15 0v10c-6 5-10-5-15 0"/>'
-};
-function icon(name, size=20) {
-  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+glyphs[name]+'</svg>';
-}
-$$('[data-icon]').forEach(e => e.outerHTML = icon(e.dataset.icon));
 const glint = '<svg aria-hidden="true" class="glint" width="30" height="30" viewBox="0 0 30 30"><path d="M11 7q1.4 8.4 9.5 10Q12.4 18.4 11 27 9.5 18.5 1 17 9.6 15 11 7" fill="#FFBD27"/><path d="M22 0q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7" fill="#3584FF"/></svg>';
-const main = $('#content');
 prepareBank();
 const storageKey = 'zhiyu.learn.v1';
 const getCourse = id => courses.find(c=>c.id===id);
@@ -82,14 +51,6 @@ function addVisit(l) {
 }
 const slug = l=>'#learn/'+l.id;
 const isFinished = c=>totalDone(c)===c.lessons.length;
-let flashTimer;
-function tell(text) {
-  const toast=$('#toast');
-  toast.textContent=text;
-  toast.classList.add('visible');
-  clearTimeout(flashTimer);
-  flashTimer=setTimeout(()=>toast.classList.remove('visible'),2100);
-}
 function bookmark(c) {
   const on=state.saved.includes(c.id);
   const label=(on?'取消收藏':'收藏')+'《'+c.title+'》';
@@ -132,17 +93,8 @@ function todaysLesson(){
 }
 function home() {
   const l=todaysLesson();
-  return `<section class="hero"><div class="wrap hero-inside">
-    <div class="hero-copy">
-      <h1>从零开始学 <span>AI<svg class="sun-lines" aria-hidden="true" viewBox="0 0 57 55" fill="none"><path d="M8 24 13 4M23 32 43 13M31 46l21-3" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><svg class="swoosh" aria-hidden="true" viewBox="0 0 146 21" preserveAspectRatio="none"><path d="M2 14Q61-1 125 5q12 1 17 5c4 2 3 6-1 6Q78 8 6 20q-9 1-4-6Z" fill="#ffbf24"/></svg></span></h1>
-      <p>从基础概念到实战应用，<span>每天 15 分钟，轻松掌握 AI 技能。</span></p>
-      <div class="actions">
-        <a class="btn primary" id="start" href="${slug(upNext())}">${icon('play',20)}${state.done.length===lessons.length?'复习课程':state.history.length?'继续学习':'开始学习'}</a>
-        <a class="btn secondary" href="#path">${icon('map',21)}学习路径</a>
-      </div>
-    </div></div>
-  </section>
-  <div class="wrap home-content">
+  const label=state.done.length===lessons.length?'复习课程':state.history.length?'继续学习':'开始学习';
+  return islandHome(label,slug(upNext()))+`
     ${weekBanner()}
     <section aria-label="精选课程">
       <div class="section-top"><h2>精选课程${glint}</h2>
@@ -184,7 +136,7 @@ function personal(idx) {
   const list=[recent,state.saved.map(getCourse),courses.filter(isFinished)][idx];
   const empty=[['还没有学习记录','打开一门课程，就可以在这里接着上次的进度学。'],['还没有收藏课程','点课程卡片右下角的书签，把喜欢的课放到这里。'],['还没有完成的课程','答对一门课的全部随堂练习，即可完成这门课。']];
   return `<div class="wrap subpage">${browse('我的学习',persistent?'进度、收藏和草稿保存在当前浏览器中。':'当前浏览器未开启本地存储，进度仅在本页有效。')}
-    ${weekBanner()}${dailyBanner()}${bankBanner(['','已收藏','已完成'][idx])}
+    ${KidIsland.shortcut()}${weekBanner()}${dailyBanner()}${bankBanner(['','已收藏','已完成'][idx])}
     <div class="stats"><div><div class="stat-title">${icon('book')}学习进度</div><b>${state.done.length}</b> / ${lessons.length} 节课${progress(state.done.length,lessons.length)}</div>
     <div><div class="stat-title">${icon('flag')}完成课程</div><b>${courses.filter(isFinished).length}</b> / ${courses.length} 门</div>
     <div><div class="stat-title">${icon('mark')}收藏课程</div><b>${state.saved.length}</b> 门</div>
@@ -250,7 +202,7 @@ function practice(idx) {
   return `<div class="wrap subpage">
     ${browse('练习场','每道题都配有解析。答错的题会自动加入错题本，重做答对后移出。',first?`<a href="#quiz/${first.id}" class="btn primary">${icon('quiz',18)}${idx===1?'复习错题':'开始练习'}</a>`:'')}
     <div class="py-practice-tabs">${tabs(labels,idx,'practice')}<a href="#python">Python 专项练习 · ${allChallenges().filter(row=>row.passed).length}/24</a></div>
-    ${bankBanner(['','待复习','未完成'][idx])}
+    ${KidIsland.shortcut()}${bankBanner(['','待复习','未完成'][idx])}
     <a class="panel pj-browse" href="#interviews">${interviewVoice.symbol('mic')}AI 语音面试 <small>实时转写 · 两轮追问 · 自动评分</small><b>${interviewLessons().filter(l=>bankState.interviews[l.id]?.passed).length} / ${interviewLessons().length} ›</b></a>
     <a class="panel pj-browse" href="#projects">${icon('layers',18)}项目实战 <small>示例数据 · 在线运行 · AI 批改</small><b>${projectLessons().filter(bankDone).length} / ${projectLessons().length} ›</b></a>
     ${dailyBanner()}
@@ -314,7 +266,9 @@ function results() {
   const findInterview=t&&(t.includes('面试')||['模拟','追问','开放题','理论题','interview','语音','转写','语音作答'].includes(t));
   const byText=t?lessons.filter(l=>norm([l.title,l.idea,l.prompt,l.task,l.question].join(' ')).includes(t)):[];
   const findSQL=t&&('sql编译器'.includes(t)||'mysql'.includes(t)||t==='hive');
-  $('#results').innerHTML=(!t?`<h3>常用搜索</h3><div class="hot">${['Python','SQL','百日题库','AI 助手','语音面试','提示词','AI 绘画','大模型','编程','办公'].map(s=>`<button data-action="hot">${s}</button>`).join('')}</div>`:'')+
+  const gameHits=KidIsland.search(t);
+  $('#results').innerHTML=(!t?`<h3>常用搜索</h3><div class="hot">${['游戏乐园','Python','SQL','百日题库','AI 助手','语音面试','提示词','AI 绘画','大模型','编程','办公'].map(s=>`<button data-action="hot">${s}</button>`).join('')}</div>`:'')+
+    gameHits+
     (findTutor?`<h3>知屿 AI</h3><a class="result" href="#assistant">${icon('spark',18)}本地 AI 助手<small>千问 · 离线问答</small></a>`:'')+
     (findInterview?`<h3>AI 模拟面试</h3><a class="result" href="#interviews">${interviewVoice.symbol('mic')}语音面试与复盘<small>${interviewLessons().length} 道理论与开放题</small></a>`:'')+
     (findSQL?`<h3>SQL 实验室</h3><a class="result" href="#sql">${icon('database',18)}SQL 编译器<small>5 套示例库</small></a><a class="result" href="#bank/t=SQL">${icon('quiz',18)}SQL 专项练习<small>133 道自动判题</small></a>`:'')+
@@ -323,7 +277,7 @@ function results() {
     (byText.length?`<h3>相关知识点</h3>${byText.map(l=>`<a href="${slug(l)}" class="result">${icon('book',18)}${l.title}<small>${l.c.title}</small></a>`).join('')}`:'')+
     (planMatch||units.length?`<h3>Python 100 天</h3>${planMatch?'<a class="result" href="#pyweek">100 天打卡计划<small>每日一课一练</small></a>':''}${units.map(l=>`<a class="result" href="#pyweek/${l.i+1}">${icon('book',18)}${esc(l.title)}<small>第 ${l.i+1} 天</small></a>`).join('')}`:'')+
     (repo.length||findBank?`<h3>Python 百日题库</h3><a class="result" href="${findBank?'#bank':'#bank/q='+encodeURIComponent(raw)}">进入题库 · ${findBank?bankList.length:repo.length} 题</a>${repo.slice(0,10).map(l=>`<a class="result" href="${bankLink(l)}">${icon('pencil',18)}${esc(l.title)}<small>${bankDay(l)}</small></a>`).join('')}`:'')+
-    (!matched.length&&!byText.length&&!problems.length&&!units.length&&!planMatch&&!repo.length&&!findBank&&!findInterview&&!findSQL&&!findTutor?'<div class="no-results">没有找到相关课程，试试「提示词」或「绘画」</div>':'');
+    (!gameHits&&!matched.length&&!byText.length&&!problems.length&&!units.length&&!planMatch&&!repo.length&&!findBank&&!findInterview&&!findSQL&&!findTutor?'<div class="no-results">没有找到相关课程，试试「提示词」或「绘画」</div>':'');
 }
 function search() {
   interviewVoice.interrupt();
@@ -337,13 +291,6 @@ input.addEventListener('input',results);
 $('#search-form').addEventListener('submit',e=>{
   e.preventDefault(); $('#results a')?.click();
 });
-function menu(show) {
-  $('#mobile-nav').hidden=!show;
-  const b=$('.menu-toggle');
-  b.setAttribute('aria-expanded',String(show));
-  b.setAttribute('aria-label',show?'收起导航':'展开导航');
-  b.innerHTML=icon(show?'close':'menu');
-}
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -358,6 +305,7 @@ async function copyText(text) {
   }
 }
 function render(scroll=true){
+  KidIsland.leave();
   localReview.cancel();
   stopPython();
   leaveSQL();
@@ -367,6 +315,7 @@ function render(scroll=true){
   const page=p||'home', l=byId(a+'/'+b),idx=Number(a)||0;
   const views={
     home:['首页',home], courses:['课程中心',()=>catalog(idx)], path:['学习路径',pathView],
+    games:[KidIsland.title(a,b),()=>KidIsland.view(a,b)],
     week:['7 天 AI 入门打卡',()=>weekView(idx)],
     pyweek:['Python 100 天打卡',()=>dailyView(idx)],
     bank:['Python 百日题库',()=>bankView(a)],
@@ -383,7 +332,7 @@ function render(scroll=true){
     learn:[l?.title,()=>reader(l)], quiz:[l?.title,()=>quizView(l)]
   };
   if(!Object.hasOwn(views,page)||!views[page][0]){location.replace('#home');return;}
-  document.title=(page==='home'?'从零开始学 AI':views[page][0])+' · 知屿 AI';
+  document.title=(page==='home'?'和小屿一起学 AI':views[page][0])+' · 知屿 AI';
   const section=page==='learn'?(planReader(l)?'week':l.python?'python':'courses'):['quiz','bank','question','projects','project','interviews','interview'].includes(page)?'practice':page==='pyweek'?'week':page==='sql'?'compiler':page;
   $$('header a:not(.brand)').forEach(e=>{
     if(e.hash==='#'+section) e.setAttribute('aria-current','page'); else e.removeAttribute('aria-current');
@@ -391,6 +340,7 @@ function render(scroll=true){
   menu(false);
   $$('dialog[open]').forEach(d=>d.close());
   main.innerHTML=views[page][1]();
+  KidIsland.mount(page);
   localReview.refresh();
   if(page==='pyweek')placeHints();
   if(page==='compiler')setupStudio();
@@ -411,6 +361,7 @@ document.addEventListener('click',e=>{
   const link=e.target.closest('a[href]');
   const button=e.target.closest('[data-action]');
   if(!e.target.closest('.header')) menu(false);
+  if(link?.hasAttribute('download'))return;
   if(link){
     if(link.classList.contains('skip')){e.preventDefault();main.focus();return;}
     if(link.closest('dialog'))link.closest('dialog').close();
@@ -471,8 +422,9 @@ window.addEventListener('storage',e=>{
   if(e.key!==storageKey && e.key!==weekKey && e.key!==null) return;
   if(e.key===weekKey||e.key===null) stamps=loadStamps();
   readState();
+  if($('.kg-room'))return;
   if($('#draft:focus')){if($('.week-layout'))updateAction(byId(weekDays[$('.week-layout').dataset.day].lesson));return}
   if(!$('dialog[open], .studio, .bank-detail, .pj-room, .iv-room, .iv-index, .tu-page, .bank-page, .reading-layout') && (e.key===weekKey||$('.week-layout')||!$('.quiz .feedback:not(:empty)'))) render(false);
 });
 window.addEventListener('hashchange',()=>render());
-render(false);
+if(!SiteShell.adopt())render(false);

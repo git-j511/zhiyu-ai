@@ -4,6 +4,19 @@
 
 <img src="dist/assets/island.webp" alt="知屿 AI 首页插画" width="460">
 
+[直接在线学习](https://git-j511.github.io/zhiyu-ai/) · [进入游戏乐园](https://git-j511.github.io/zhiyu-ai/#games)
+
+## 游戏乐园
+
+小朋友可以自由选关，无需登录。每款游戏 6 关，过关后会展示一条小知识。点「提示」可以看线索，装有本机普通话语音的设备还能朗读玩法。
+
+- [小屿寻星记](https://git-j511.github.io/zhiyu-ai/#games/route/1)　把方向箭头排成程序，带机器人绕开海水、摘到星星。
+- [怪兽训练营](https://git-j511.github.io/zhiyu-ai/#games/monster/1)　看样子、点小屋或拖动怪兽。浏览器用分类样本训练一棵小决策树，试着给新怪兽分组。
+- [像素魔法屋](https://git-j511.github.io/zhiyu-ai/#games/pixel/1)　补齐图案和对称画，在自由画板创作、撤销和保存 PNG。
+- [海底翻翻乐](https://git-j511.github.io/zhiyu-ai/#games/memory/1)　翻开贝壳找相同的动物，再给动物找影子。随时可以看一眼，没有倒计时。
+
+每关首次通过可得一颗星。同一游戏集齐 6 颗星就能获得勋章。拿到星星后，打开「我的勋章」可以保存星星卡。星星、最近打开的关卡和自由画板草稿保存在当前浏览器。游戏无需下载大模型。
+
 ## 第一次使用
 
 1. [下载源码压缩包](https://github.com/git-j511/zhiyu-ai/archive/refs/heads/main.zip)，完整解压。
@@ -22,6 +35,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 | 模块 | 可以做什么 |
 | --- | --- |
+| 游戏乐园 | 4 款游戏共 24 关，练习编程、AI 分类、图形与观察记忆 |
 | AI 入门 | 用 7 天学习提问、验证输出和组织任务，完成每日练习并打卡 |
 | Python 100 天 | 阅读微课，在浏览器里修改代码，练习 NumPy、pandas 和 Matplotlib |
 | 百日题库 | 共 725 题。其中 323 道 Python 题含 30 道文件实操，另有 133 道 SQL 和 269 道问答与项目题 |
@@ -61,7 +75,8 @@ node scripts/test-tutor.cjs
 python -X utf8 scripts/test-sql.py
 ```
 
+如需逐关检查游戏，在安装了 Playwright 和相应 Chromium 浏览器的开发环境中运行 `node scripts/test-games.cjs`。Windows 上默认使用 Edge，加上 `--touch` 可切换到手机触控视窗。测试会打开本地页面，使用独立的浏览器上下文。
+
 ## 开源与致谢
 
 本项目原创代码使用 [MIT 许可证](LICENSE)。课程结构及题目索引参考骆昊的 [Python-100-Days](https://github.com/jackfrued/Python-100-Days)，题库保留章节来源。浏览器运行库、字体、模型和外部课程各自适用上游许可，详见 [第三方说明](THIRD_PARTY.md)。仓库不含千问、Vosk 及本地评分器的训练权重。
-
